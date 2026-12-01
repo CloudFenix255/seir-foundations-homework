@@ -1,0 +1,115 @@
+SEIR Foundations - Week 7
+Module 1, Lesson 4 - VPC Network Architecture
+Author: Sid Owsley
+
+AWS Region: us-east-1 (Northern Virginia)
+VPC Name: SEIR-Week7-VPC
+VPC CIDR: 10.169.0.0/16
+VPC Total IP Addresses: 65,536
+
+==================================================
+PUBLIC SUBNETS
+==================================================
+
+Public Subnet A
+Availability Zone: us-east-1a
+CIDR: 10.169.1.0/24
+
+Public Subnet B
+Availability Zone: us-east-1b
+CIDR: 10.169.2.0/24
+
+Public Subnet C
+Availability Zone: us-east-1c
+CIDR: 10.169.3.0/24
+
+==================================================
+PRIVATE SUBNETS - APPLICATION TIER
+==================================================
+
+Private Application Subnet A
+Availability Zone: us-east-1a
+CIDR: 10.169.11.0/24
+
+Private Application Subnet B
+Availability Zone: us-east-1b
+CIDR: 10.169.12.0/24
+
+Private Application Subnet C
+Availability Zone: us-east-1c
+CIDR: 10.169.13.0/24
+
+==================================================
+PRIVATE SUBNETS - DATABASE TIER
+==================================================
+
+Private Database Subnet A
+Availability Zone: us-east-1a
+CIDR: 10.169.21.0/24
+
+Private Database Subnet B
+Availability Zone: us-east-1b
+CIDR: 10.169.22.0/24
+
+Private Database Subnet C
+Availability Zone: us-east-1c
+CIDR: 10.169.23.0/24
+
+==================================================
+NETWORK CONFIGURATION
+==================================================
+
+Internet Gateway: SEIR-Week7-IGW
+
+Public Route Table:
+10.169.0.0/16 -> local
+0.0.0.0/0 -> Internet Gateway
+
+Private Route Tables:
+10.169.0.0/16 -> local
+
+DNS Resolution: Enabled
+DNS Hostnames: Enabled
+
+Total Subnets: 9
+Total Availability Zones: 3
+Total IP Addresses per Subnet: 256
+AWS Usable IP Addresses per Subnet: 251
+
+Security Group:
+Inbound HTTP (TCP 80) from My IP only.
+
+==================================================
+Why I designed it this way
+==================================================
+
+I selected a /16 CIDR block for my VPC because it
+provides 65,536 IP addresses and allows room for
+future expansion.
+
+Each subnet uses a /24 CIDR block, which provides
+256 total IP addresses, of which 251 are usable
+because AWS reserves five addresses in each subnet.
+
+I separated the network into public, application,
+and database tiers to improve network segmentation
+and reduce unnecessary exposure to the internet.
+
+I distributed the subnets across three Availability
+Zones to support high availability and fault tolerance.
+
+The third octet identifies the network tier and
+Availability Zone. The 1-3 range represents public
+subnets, 11-13 represents application subnets, and
+21-23 represents database subnets.
+
+For example, an IP address in 10.169.22.0/24
+belongs to the private database tier in us-east-1b.
+
+Only the public subnets have a default route to
+the Internet Gateway. The private subnets do not
+have direct internet access.
+
+This design demonstrates network segmentation,
+defense in depth, scalability, and availability,
+which are important in Cloud Security and DevSecOps.
