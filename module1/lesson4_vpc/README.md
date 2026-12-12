@@ -11,8 +11,8 @@ and develop practical IPv4 subnetting skills.
 
 - [ ] Bahga Section 2.6
 - [ ] Theo's RFC 1918, Private IPv4 and Subnetting
-- [ ] Maarek SAA Section 27
-- [ ] Maarek Section 27 Quiz
+- [x] Maarek SAA Section 27
+- [x] Maarek Section 27 Quiz
 - [ ] PowerCert Subnet Mask Explained
 - [ ] Professor Messer Network+ Section 1.6
 - [ ] Professor Messer Network+ Section 1.7
@@ -47,7 +47,7 @@ and develop practical IPv4 subnetting skills.
 ## 4. Required Screenshots
 
 
-- [ ] screenshots/Maarek_Section27_quiz.jpg
+- [x] screenshots/Maarek_Section27_quiz.jpg
 - [x] screenshots/public_subnet_a.jpg
 - [x] screenshots/public_subnet_b.jpg
 - [x] screenshots/public_subnet_c.jpg
