@@ -57,31 +57,38 @@ and develop practical IPv4 subnetting skills.
 
 - High Score: 1000
 
+
 ## 6. Subnetting Practice
 
-- First Attempt Score: Pending / 20
-- Question That Took Longest: Pending
-- Corrections Completed: Pending
+- [x] 20 subnetting practice questions completed with guidance.
+- Guided Practice Result: 20/20
+- First Attempt Score: Not independently assessed.
+- Question That Took Longest: Not recorded.
+- Corrections: No outstanding corrections identified during guided review.
+- [Subnetting Practice File](subnetting_practice_Sid_Owsley.txt)
 
 ## 7. Required Deliverables
 
-- [ ] Network architecture file
-- [ ] Subnetting practice file
+- [x] Network architecture file
+- [x] Subnetting practice file
 - [ ] lesson4_notes.md
-- [ ] All required screenshots
+- [x] All required screenshots
 - [ ] Completed README evidence tables
 
 ## 8. Design Reflection
 
-To be completed after the VPC lab.
+The VPC was designed with three public and six private subnets across three Availability Zones. The design required careful CIDR allocation, non-overlapping subnet ranges, route table configuration, and security group configuration to provide connectivity while maintaining network isolation.
+
+VPC CIDR: 10.169.0.0/16
+AWS Region: us-east-1
 
 ## 9. AWS Resource Cleanup
 
-- [ ] All three EC2 instances terminated
+- [x] All three lab EC2 instances terminated
 - [ ] EBS volumes checked
 - [ ] Elastic IP addresses checked
-- [ ] Custom VPC deleted
+- [x] Custom VPC deleted
 
 ## 10. BAM Extra Credit
 
-Optional exercises - Pending.
+Optional exercises - Not completed.
