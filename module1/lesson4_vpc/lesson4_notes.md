@@ -1,0 +1,187 @@
+
+# SEIR Foundations - Week 7 Lesson Notes
+
+**Student:** Sid Owsley  
+**Module:** 1  
+**Lesson:** 4 - VPC and IPv4 Networking
+
+## 1. RFC 1918 Private IPv4 Addressing
+
+IPv4 addresses consist of 32 bits divided into four octets.
+
+RFC 1918 defines three private IPv4 address ranges:
+
+| CIDR | Address Range |
+|---|---|
+| 10.0.0.0/8 | 10.0.0.0 - 10.255.255.255 |
+| 172.16.0.0/12 | 172.16.0.0 - 172.31.255.255 |
+| 192.168.0.0/16 | 192.168.0.0 - 192.168.255.255 |
+
+Private IP addresses are not routable over the public Internet. Private addressing alone does not provide encryption, authentication, or access control.
+
+## 2. Binary and CIDR Notation
+
+Each IPv4 octet contains eight bits.
+
+Binary place values:
+
+128, 64, 32, 16, 8, 4, 2, 1
+
+Examples:
+
+- 192 = 11000000
+- 21 = 00010101
+- 23 = 00010111
+
+CIDR notation identifies how many bits represent the network portion of an IP address.
+
+Total addresses = 2^(32 - prefix)
+
+AWS assignable addresses = Total addresses - 5
+
+## 3. AWS Subnet Sizing
+
+| Prefix | Subnet Mask | Total IPs | AWS Assignable |
+|---|---|---:|---:|
+| /16 | 255.255.0.0 | 65536 | 65531 |
+| /20 | 255.255.240.0 | 4096 | 4091 |
+| /22 | 255.255.252.0 | 1024 | 1019 |
+| /23 | 255.255.254.0 | 512 | 507 |
+| /24 | 255.255.255.0 | 256 | 251 |
+| /26 | 255.255.255.192 | 64 | 59 |
+| /27 | 255.255.255.224 | 32 | 27 |
+| /28 | 255.255.255.240 | 16 | 11 |
+
+AWS normally reserves the first four and last IPv4 addresses in each subnet.
+
+## 4. Public and Private Subnets
+
+A public subnet has a direct route to an Internet Gateway.
+
+A private subnet does not have a direct route to an Internet Gateway.
+
+Both public and private subnets can use RFC 1918 private IP addresses.
+
+An EC2 instance in a public subnet also needs a public IPv4 address and appropriate security rules for direct IPv4 Internet connectivity.
+
+## 5. AWS Networking Components
+
+| Component | Function |
+|---|---|
+| VPC | Logically isolated virtual network |
+| Subnet | Segment of a VPC address range |
+| Internet Gateway | Internet connectivity |
+| NAT Gateway | Network address translation |
+| Route Table | Determines traffic destinations |
+| Security Group | Stateful resource-level traffic control |
+| Network ACL | Stateless subnet-level traffic control |
+| VPC Peering | Private connectivity between VPCs |
+| Transit Gateway | Centralized network connectivity |
+
+## 6. Route Tables and Longest Prefix Matching
+
+AWS selects the most specific matching route.
+
+Example:
+
+| Destination | Target |
+|---|---|
+| 10.20.0.0/16 | Local |
+| 10.30.0.0/16 | VPC Peering |
+| 0.0.0.0/0 | Internet Gateway |
+
+Traffic destined for 10.20.22.81 uses the local route because /16 is more specific than /0.
+
+An EC2 instance in a public subnet can communicate with a private Aurora database in the same VPC without a NAT Gateway, provided security controls permit the connection.
+
+A route is not permission.
+
+## 7. Avoiding Overlapping Networks
+
+CIDR blocks must be planned carefully to prevent overlapping address ranges.
+
+Overlapping networks can prevent connectivity through:
+
+- VPC Peering
+- Site-to-Site VPN
+- Transit Gateway
+
+Subnet boundaries must align with the subnet mask.
+
+For example, a /22 subnet has a third-octet block size of four.
+
+## 8. Practical VPC Deployment
+
+VPC CIDR: 10.169.0.0/16
+
+AWS Region: us-east-1
+
+The practical deployment included:
+
+- One custom VPC
+- Three Availability Zones
+- Three public subnets
+- Six private subnets
+- Internet Gateway
+- Public route table
+- Security group with restricted HTTP access
+- Three EC2 test instances
+
+Successfully demonstrated web connectivity using EC2 instances across three Availability Zones.
+
+Captured deployment evidence and terminated all three lab EC2 instances.
+
+Deleted the custom lab VPC after testing.
+
+## 9. Subnetting Practice
+
+Completed 20 subnetting questions with guidance.
+
+Topics included:
+
+- Binary conversions
+- CIDR calculations
+- AWS reserved IP addresses
+- Subnet boundaries
+- Network overlap
+- Variable Length Subnet Masking
+- Longest prefix matching
+- Hybrid network connectivity
+
+Guided practice result: 20/20.
+
+Independent first-attempt score: Not assessed.
+
+Cisco Binary Game high score: 1000.
+
+## 10. Cloud Security and DevOps Applications
+
+The concepts covered in this lesson are applicable to:
+
+- Secure AWS network architecture
+- Terraform infrastructure deployments
+- Kubernetes network planning
+- Application and database isolation
+- Hybrid cloud connectivity
+- Network troubleshooting
+- IP address capacity planning
+
+Network segmentation, least-privilege security rules, and accurate CIDR planning are important components of secure cloud infrastructure.
+
+## 11. Key Takeaways
+
+- Private IP addressing does not automatically secure a resource.
+- AWS normally reserves five IPv4 addresses per subnet.
+- The most specific matching route takes precedence.
+- Internal VPC communication does not require a NAT Gateway.
+- Network connectivity and access authorization are separate concepts.
+- CIDR planning should occur before infrastructure deployment.
+
+## 12. References
+
+- SEIR Foundations Module 1, Lesson 4
+- Balerica RFC_1918_Explanation.md
+- RFC 1918
+- Stephane Maarek AWS SAA Section 27
+- Cisco Binary Game
+- AWS VPC practical lab
