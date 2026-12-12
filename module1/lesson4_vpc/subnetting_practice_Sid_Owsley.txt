@@ -1,0 +1,142 @@
+SEIR FOUNDATIONS — WEEK 7
+Module 1, Lesson 4 — VPC and Subnetting
+Student: Sid Owsley
+Guided practice: 20/20 final answers correct.
+Independent first-attempt score: Not measured.
+Longest question: Not timed.
+
+EASY QUESTIONS
+
+1. Convert 192 to binary.
+Answer: 11000000.
+Work: 192 = 128 + 64. Using weights 128,64,32,16,8,4,2,1 gives 11000000.
+
+2. Convert 00101101 to decimal.
+Answer: 45.
+Work: 32 + 8 + 4 + 1 = 45.
+
+3. How many total and AWS usable addresses are in a /28?
+Answer: 16 total, 11 usable.
+Work: 32 - 28 = 4 host bits; 2^4 = 16; 16 - 5 = 11.
+
+4. Give the first and last addresses of 10.0.0.0/8. Are 10.255.255.254 and 11.0.0.1 private?
+Answer: 10.0.0.0 to 10.255.255.255. Yes and no, respectively.
+Work: /8 = 255.0.0.0; 32 - 8 = 24 host bits. The first octet remains 10; the other octets range from 0 to 255. 10.255.255.254 is within this RFC 1918 block; 11.0.0.1 is outside all RFC 1918 blocks.
+
+5. Write the /20 subnet mask in binary and dotted decimal.
+Answer: 11111111.11111111.11110000.00000000 = 255.255.240.0.
+Work: 8 + 8 + 4 = 20 network bits; 32 - 20 = 12 host bits. Third octet = 128 + 64 + 32 + 16 = 240.
+
+MEDIUM QUESTIONS
+
+6. Find the network, last address, AWS usable range and usable count for 10.20.37.200/22.
+Answer: Network 10.20.36.0/22; last 10.20.39.255; usable 10.20.36.4 to 10.20.39.254; 1019 usable.
+Work: /22 = 255.255.252.0. Block size = 256 - 252 = 4. The closest multiple of 4 at or below 37 is 36; next block starts at 40. Host bits = 32 - 22 = 10; 2^10 = 1024 total; 1024 - 5 = 1019. AWS reserves the first four and last address.
+
+7. Evaluate subnet options within 10.84.0.0/16 and identify overlaps.
+Answer: A and B are individually valid. C has an invalid network boundary as written. D is outside the VPC. A and B overlap.
+Work: VPC range 10.84.0.0 to 10.84.255.255.
+A: 10.84.4.0/22; mask 255.255.252.0; block size 4. 4 is divisible by 4. Range 10.84.4.0 to 10.84.7.255.
+B: 10.84.6.0/23; mask 255.255.254.0; block size 2. 6 is divisible by 2. Range 10.84.6.0 to 10.84.7.255.
+C: 10.84.5.0/23; 5 is not divisible by 2. Not a canonical /23 network boundary.
+D: 10.85.0.0/24; second octet 85 is outside the VPC.
+B is entirely within A; overlap 10.84.6.0 to 10.84.7.255. Separate AWS subnets cannot overlap.
+
+8. Smallest subnet with at least 500 AWS usable addresses.
+Answer: /23; mask 255.255.254.0; 512 total, 507 usable.
+Work: 500 + 5 = 505 required. 2^8 = 256 is insufficient; 2^9 = 512 is sufficient. 32 - 9 = 23. 512 - 5 = 507. A /24 provides only 256 - 5 = 251 usable addresses.
+
+9. Divide 10.84.10.0/24 into eight equal subnets.
+Answer: /27, mask 255.255.255.224.
+10.84.10.0/27
+10.84.10.32/27
+10.84.10.64/27
+10.84.10.96/27
+10.84.10.128/27
+10.84.10.160/27
+10.84.10.192/27
+10.84.10.224/27
+Work: 8 = 2^3; borrow 3 bits; 24 + 3 = 27. 32 - 27 = 5 host bits; 2^5 = 32 addresses. Block size = 256 - 224 = 32. Each subnet has 32 - 5 = 27 AWS usable addresses. 8 x 32 = 256, with no overlap.
+
+10. Find prefix and address counts for 255.255.255.224.
+Answer: /27, 32 total, 27 AWS usable.
+Work: Binary mask 11111111.11111111.11111111.11100000. 224 = 128 + 64 + 32. Network bits = 8 + 8 + 8 + 3 = 27. Host bits = 5; 2^5 = 32; 32 - 5 = 27.
+
+HARD QUESTIONS
+
+11. Design nine subnets in 10.50.0.0/16 across three AZs: three public with at least 200 usable IPs each and six private with at least 1000 usable IPs each.
+Answer:
+Public AZ-A: 10.50.1.0/24
+Public AZ-B: 10.50.2.0/24
+Public AZ-C: 10.50.3.0/24
+Private application AZ-A: 10.50.16.0/22
+Private application AZ-B: 10.50.20.0/22
+Private application AZ-C: 10.50.24.0/22
+Private database AZ-A: 10.50.28.0/22
+Private database AZ-B: 10.50.32.0/22
+Private database AZ-C: 10.50.36.0/22
+Work: Public needs 200 + 5 = 205; 2^7 = 128 insufficient, 2^8 = 256 sufficient; 32 - 8 = 24; 256 - 5 = 251 usable. Private needs 1000 + 5 = 1005; 2^9 = 512 insufficient, 2^10 = 1024 sufficient; 32 - 10 = 22; 1024 - 5 = 1019 usable. Public mask 255.255.255.0; private mask 255.255.252.0. Private block size 256 - 252 = 4.
+Public third-octet ranges: 1, 2, 3 (fourth octet 0-255 for each).
+Private third-octet ranges: 16-19, 20-23, 24-27, 28-31, 32-35, 36-39 (fourth octet 0-255 throughout).
+All private starts are multiples of 4; all ranges are disjoint and inside the VPC.
+Allocated = 3 x 256 + 6 x 1024 = 6912. Unallocated = 65536 - 6912 = 58624. Separate public and private allocation areas leave room for growth.
+
+12. Route selection: 10.20.0.0/16 local; 10.30.0.0/16 pcx-0abc; 0.0.0.0/0 igw-0abc.
+A: 10.20.22.81 -> local. Matches /16 and /0; /16 wins.
+B: 10.30.4.4 -> pcx-0abc. Matches peering /16 and /0; /16 wins.
+C: 8.8.8.8 -> igw-0abc. Matches only /0.
+D: 10.99.0.5 -> default IGW route selected, but destination is not reachable via the public internet. It belongs to RFC 1918 10.0.0.0/8. A valid private route is needed.
+Work: Longest prefix matching selects the matching route with the most network bits. A matching /16 is preferred over /0. Route selection alone does not guarantee delivery.
+
+13. Determine which VPC CIDRs do not overlap on-premises 10.0.0.0/12, using binary.
+Answer: A and D are individually safe against the office network; B and C overlap.
+Work: /12 mask = 255.240.0.0 = 11111111.11110000.00000000.00000000. Block size = 256 - 240 = 16. Office range 10.0.0.0 to 10.15.255.255; first four bits of second octet are 0000.
+A: 10.20.0.0/16; 20 = 16 + 4 = 00010100; leading four bits 0001; safe.
+B: 10.8.0.0/16; 8 = 00001000; leading four bits 0000; overlaps.
+C: 10.15.0.0/16; 15 = 8 + 4 + 2 + 1 = 00001111; leading four bits 0000; overlaps.
+D: 10.16.0.0/12; 16 = 00010000; leading four bits 0001; range 10.16.0.0 to 10.31.255.255; safe against office network.
+A is contained in D, so A and D would overlap if both were selected.
+
+RFC 1918 PRACTICE QUESTIONS
+
+14. Convert 21 and 23 to binary.
+Answer: 21 = 00010101; 23 = 00010111.
+Work: 21 = 16 + 4 + 1; 23 = 16 + 4 + 2 + 1. Each is represented by eight bits using weights 128,64,32,16,8,4,2,1.
+
+15. Identify the tier and AZ for 10.20.12.50.
+Answer: Private 1, AZ B, subnet 10.20.12.0/24.
+Work: Balerica VPC 10.20.0.0/16. /24 mask = 255.255.255.0. Network range 10.20.12.0 to 10.20.12.255; AWS usable range 10.20.12.4 to 10.20.12.254. The address is within this range. Third octet 12 identifies Private 1, AZ B under the Balerica addressing standard.
+
+16. Calculate mask, total addresses and AWS assignable addresses for /26.
+Answer: 255.255.255.192; 64 total; 59 assignable.
+Work: Binary mask 11111111.11111111.11111111.11000000. 8 + 8 + 8 + 2 = 26 network bits. Last octet = 128 + 64 = 192. Host bits = 32 - 26 = 6. 2^6 = 64; 64 - 5 = 59.
+
+17. Does 10.20.13.0/24 overlap 10.20.0.0/20?
+Answer: Yes. The /24 is entirely contained within the /20.
+Work: /24 mask 255.255.255.0; 2^8 = 256 addresses; range 10.20.13.0 to 10.20.13.255. /20 mask 255.255.240.0; block size 256 - 240 = 16; 2^12 = 4096 addresses; range 10.20.0.0 to 10.20.15.255. Third octet 13 falls within 0-15. Overlap is 10.20.13.0 to 10.20.13.255. These cannot be separate overlapping subnets in one VPC.
+
+18. Is 172.31.255.254 RFC 1918? What about 172.32.0.1?
+Answer: Yes and no, respectively.
+Work: 172.16.0.0/12 mask 255.240.0.0; block size 16; range 172.16.0.0 to 172.31.255.255. Second octet 16 = 00010000; 31 = 00011111; 32 = 00100000. First four bits must be 0001. 31 matches; 32 does not.
+
+19. Why can EC2 in a public subnet connect to private Aurora without a NAT gateway?
+Answer: Both are in the same VPC; local routing provides connectivity if security controls permit it.
+Work: Example EC2 private IP 10.20.2.50; Aurora private IP 10.20.22.81. Both belong to 10.20.0.0/16. Public subnet route table contains 10.20.0.0/16 -> local and 0.0.0.0/0 -> IGW. /16 wins by longest prefix matching, so traffic stays within the VPC. EC2 outbound and Aurora inbound security group rules must permit database traffic, and network ACLs must permit traffic in both directions. NAT is not needed for local communication. A public NAT gateway typically provides outbound internet connectivity for private subnets.
+
+20. Divide 10.20.50.0/24 into four /26 networks.
+Answer:
+10.20.50.0/26
+10.20.50.64/26
+10.20.50.128/26
+10.20.50.192/26
+Work: 4 = 2^2; borrow 2 host bits; 24 + 2 = 26. Binary mask 11111111.11111111.11111111.11000000 = 255.255.255.192 (128 + 64 = 192). Host bits = 6; 2^6 = 64 addresses per subnet. Block size 256 - 192 = 64. Boundaries 0, 64, 128, 192.
+Ranges:
+10.20.50.0 to 10.20.50.63
+10.20.50.64 to 10.20.50.127
+10.20.50.128 to 10.20.50.191
+10.20.50.192 to 10.20.50.255
+64 - 5 = 59 AWS assignable per subnet.
+4 x 64 = 256 total; 4 x 59 = 236 assignable. All four fit inside the /24 without overlap.
+
+END OF GUIDED PRACTICE
+No independent first-attempt assessment was performed; no first-attempt corrections or timings can be reported.
