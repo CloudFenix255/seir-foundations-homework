@@ -51,11 +51,11 @@ and develop practical IPv4 subnetting skills.
 - [x] screenshots/public_subnet_a.jpg
 - [x] screenshots/public_subnet_b.jpg
 - [x] screenshots/public_subnet_c.jpg
-- [ ] screenshots/binary_game_high_score.jpg
+- [x] screenshots/binary_game_high_score.jpg
 
 ## 5. Cisco Binary Game
 
-- High Score: Pending
+- High Score: 1000
 
 ## 6. Subnetting Practice
 
