@@ -7,15 +7,15 @@ Design and deploy a custom AWS VPC across three
 Availability Zones, demonstrate EC2 connectivity,
 and develop practical IPv4 subnetting skills.
 
+
 ## 1. Required Reading and Videos
 
-- [ ] Bahga Section 2.6
-- [ ] Theo's RFC 1918, Private IPv4 and Subnetting
+- [x] Bahga Section 2.6
+- [x] Theo's RFC 1918, Private IPv4 and Subnetting
 - [x] Maarek SAA Section 27
 - [x] Maarek Section 27 Quiz
-- [ ] PowerCert Subnet Mask Explained
-- [ ] Professor Messer Network+ Section 1.6
-- [ ] Professor Messer Network+ Section 1.7
+- [x ] PowerCert Subnet Mask Explained
+- [x ] Professor Messer Network+ Section 1.6
 
 ## 2. Network Architecture
 
@@ -67,13 +67,15 @@ and develop practical IPv4 subnetting skills.
 - Corrections: No outstanding corrections identified during guided review.
 - [Subnetting Practice File](subnetting_practice_Sid_Owsley.txt)
 
+
 ## 7. Required Deliverables
 
 - [x] Network architecture file
 - [x] Subnetting practice file
-- [ ] lesson4_notes.md
+- [x] lesson4_notes.md
 - [x] All required screenshots
-- [ ] Completed README evidence tables
+- [x] Completed README evidence tables
+
 
 ## 8. Design Reflection
 
@@ -82,12 +84,14 @@ The VPC was designed with three public and six private subnets across three Avai
 VPC CIDR: 10.169.0.0/16
 AWS Region: us-east-1
 
+
 ## 9. AWS Resource Cleanup
 
-- [x] All three lab EC2 instances terminated
-- [ ] EBS volumes checked
-- [ ] Elastic IP addresses checked
+- [x] All three EC2 instances terminated
+- [x] EBS volumes checked
+- [x] Elastic IP addresses checked
 - [x] Custom VPC deleted
+
 
 ## 10. BAM Extra Credit
 
