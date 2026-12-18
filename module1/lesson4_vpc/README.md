@@ -95,4 +95,6 @@ AWS Region: us-east-1
 
 ## 10. BAM Extra Credit
 
-Optional exercises - Not completed.
+- [x] BAM 7.2 – Jira VPC backlog completed.
+- [Evidence A](screenshots/BAM_7.2a.jpg)
+- [Evidence B](screenshots/BAM_7.2b.jpg)
