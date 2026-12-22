@@ -99,3 +99,7 @@ AWS Region: us-east-1
 - [x] BAM 7.2 – Jira VPC backlog completed.
 - [Evidence A](screenshots/BAM_7.2a.jpg)
 - [Evidence B](screenshots/BAM_7.2b.jpg)
+- [x] BAM 7.6 - VPC to Jira automation completed.
+- [Evidence](screenshots/BAM_7.6.jpg)
+- [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
+- 
