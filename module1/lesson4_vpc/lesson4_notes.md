@@ -177,7 +177,43 @@ Network segmentation, least-privilege security rules, and accurate CIDR planning
 - Network connectivity and access authorization are separate concepts.
 - CIDR planning should occur before infrastructure deployment.
 
-## 12. References
+
+## 12. BAM 7.2 - Jira VPC Backlog
+
+| Key | Type | Summary | Story Points |
+|---|---|---|---:|
+| NET-1 | Epic | AWS Multi-AZ VPC Deployment | — |
+| NET-2 | Story | As the public tier, I need three public subnets for internet connectivity. | 3 |
+| NET-3 | Story | As the application tier, I need three private subnets for availability and isolation. | 3 |
+| NET-4 | Story | As the database tier, I need three private subnets to protect database resources. | 3 |
+| NET-5 | Task | [Shared] Create VPC - 10.169.0.0/16 | 2 |
+| NET-6 | Task | [Public] Public Subnet A - 10.169.1.0/24 | 1 |
+| NET-7 | Task | [Public] Public Subnet B - 10.169.2.0/24 | 1 |
+| NET-8 | Task | [Public] Public Subnet C - 10.169.3.0/24 | 1 |
+| NET-9 | Task | [Private1] App Subnet A - 10.169.11.0/24 | 1 |
+| NET-10 | Task | [Private1] App Subnet B - 10.169.12.0/24 | 1 |
+| NET-11 | Task | [Private1] App Subnet C - 10.169.13.0/24 | 1 |
+| NET-12 | Task | [Private2] DB Subnet A - 10.169.21.0/24 | 1 |
+| NET-13 | Task | [Private2] DB Subnet B - 10.169.22.0/24 | 1 |
+| NET-14 | Task | [Private2] DB Subnet C - 10.169.23.0/24 | 1 |
+| NET-15 | Task | [Shared] Create Internet Gateway | 2 |
+| NET-16 | Task | [Public] Create Public Route Table | 2 |
+| NET-17 | Task | [Shared] Create Private Route Table | 2 |
+| NET-18 | Task | [Public] Create HTTP Security Group | 2 |
+
+- Jira Space: SEIR-Net_SidOwsley
+- Space Key: NET
+- Total Epics: 1
+- Total Stories: 3
+- Total Tasks: 14
+- Total Story Points: 28
+
+### Evidence
+
+- [BAM 7.2a - Jira Backlog](screenshots/BAM_7.2a.jpg)
+- [BAM 7.2b - Subnet Task Details](screenshots/BAM_7.2b.jpg)
+
+## 13. References
 
 - SEIR Foundations Module 1, Lesson 4
 - Balerica RFC_1918_Explanation.md
