@@ -252,3 +252,40 @@ I restored Public Subnet B to 10.169.2.0/24 and confirmed PLAN OK.
 ### Evidence
 
 - [BAM 7.1 - Python VPC Validation](screenshots/BAM_7.1.jpg)
+
+
+## 14. BAM 7.6 - VPC to Jira Automation
+
+### Execution Results
+
+- Jira project: SNS
+- Region: us-east-1
+- VPC CIDR: 10.169.0.0/16
+- Dry run: Successful
+- Jira API verification: Successful
+- Epic created: SNS-1
+- Tasks created: SNS-2 through SNS-15
+- Total work items: 15
+- Import state file: vpc-jira-import.json
+
+### Manual vs Automated Comparison
+
+I compared the automatically generated SNS-7
+with my manually created NET-6.
+
+Both tickets contained matching CIDR, subnet mask,
+total IP addresses, AWS-usable addresses, and
+public IPv4 settings.
+
+The manual ticket also specified the Availability
+Zone and included a story point estimate.
+
+I would improve the build_items function to
+include Availability Zone mappings and story
+point estimates when generating Jira tasks.
+
+### Evidence
+
+- [BAM 7.6 - Jira Automation](screenshots/BAM_7.6.jpg)
+- [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
+
