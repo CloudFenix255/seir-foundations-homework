@@ -213,11 +213,42 @@ Network segmentation, least-privilege security rules, and accurate CIDR planning
 - [BAM 7.2a - Jira Backlog](screenshots/BAM_7.2a.jpg)
 - [BAM 7.2b - Subnet Task Details](screenshots/BAM_7.2b.jpg)
 
-## 13. References
 
-- SEIR Foundations Module 1, Lesson 4
-- Balerica RFC_1918_Explanation.md
-- RFC 1918
-- Stephane Maarek AWS SAA Section 27
-- Cisco Binary Game
-- AWS VPC practical lab
+## 13. BAM 7.1 - Python VPC Validation
+
+### Manual Subnet Calculations
+
+| Subnet | CIDR | Subnet Mask | Total IPs | AWS Usable |
+|---|---|---|---:|---:|
+| Public A | 10.169.1.0/24 | 255.255.255.0 | 256 | 251 |
+| Database A | 10.169.21.0/24 | 255.255.255.0 | 256 | 251 |
+
+Host bits: 32 - 24 = 8
+Total addresses: 2^8 = 256
+AWS usable addresses: 256 - 5 = 251
+
+The Python script agreed with the manual calculations.
+
+### Validation Results
+
+- VPC: 10.169.0.0/16
+- Public subnets: 3
+- Private subnets: 6
+- Total AWS usable addresses: 2,259
+- Result: PLAN OK
+
+### Intentional Overlap Test
+
+I changed Public Subnet B to 10.169.1.0/24 to intentionally create an overlap.
+
+Error output:
+
+`public-a 10.169.1.0/24 OVERLAPS public-b 10.169.1.0/24`
+
+The script correctly returned PLAN FAILED.
+
+I restored Public Subnet B to 10.169.2.0/24 and confirmed PLAN OK.
+
+### Evidence
+
+- [BAM 7.1 - Python VPC Validation](screenshots/BAM_7.1.jpg)
