@@ -307,3 +307,67 @@ the deployment script or creating AWS resources.
 ### Evidence
 
 - [BAM 7.7 - Preflight Validation](screenshots/BAM_7.7.jpg)
+
+## 16. BAM 7.4 - VPC Deployment and Rollback
+
+- Region: us-east-1
+- VPC ID: vpc-0f4c0d3c93547f72f
+- VPC CIDR: 10.169.0.0/16
+- Availability Zones: 3
+- Public subnets: 3
+- Private subnets: 6
+- Custom route tables: 2
+- Internet Gateway: 1
+- HTTP security group: TCP 80, My IP only
+- Jira tasks NET-5 through NET-18: Done
+
+### Implementation Observations
+
+DNS hostnames needed to be enabled on the
+existing custom VPC. I double-checked subnet
+CIDRs, Availability Zones, route table
+associations and public IPv4 settings.
+
+Only the public route table had a default
+route to the Internet Gateway. The private
+route table contained only the local route.
+
+### Rollback
+
+1. Verified no EC2 instances belonged to the lab VPC.
+2. Deleted the custom VPC using the AWS Console.
+3. AWS removed all 13 associated resources.
+4. Verified that only the default VPC remained.
+
+No deletion errors were encountered.
+
+### Evidence
+
+- [BAM 7.4 - VPC Deployment](screenshots/BAM_7.4.jpg)
+
+
+## 17. BAM 7.5 - AWS Resource Teardown
+
+- Jira task: NET-20
+- Label: teardown
+- Story points: 2
+- Original deadline: December 1, 2026, 12 PM Eastern
+- Completed: December 23, 2026
+- Region verified: us-east-1
+
+### Verification Results
+
+- No remaining SEIR lab VPCs.
+- No running EC2 instances.
+- No NAT Gateways.
+- No Elastic IP addresses.
+- No remaining SEIR EBS volumes.
+
+The unrelated Keycloak instance, its attached
+EBS volume and default VPC were preserved.
+
+### Evidence
+
+- [BAM 7.5 - Teardown](screenshots/BAM_7.5.jpg)
+- [Jira NET-20](https://cariocacloud.atlassian.net/browse/NET-20)
+- 
