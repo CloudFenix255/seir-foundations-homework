@@ -102,4 +102,5 @@ AWS Region: us-east-1
 - [x] BAM 7.6 - VPC to Jira automation completed.
 - [Evidence](screenshots/BAM_7.6.jpg)
 - [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
-- 
+- [x] BAM 7.7 - AWS CloudShell preflight validation completed.
+- [Evidence](screenshots/BAM_7.7.jpg)
