@@ -94,13 +94,20 @@ AWS Region: us-east-1
 
 
 ## 10. BAM Extra Credit
-- [x] BAM 7.1 – Python VPC validation completed.
+
+- [x] BAM 7.1 - Python VPC validation completed.
   - [Evidence](screenshots/BAM_7.1.jpg)
-- [x] BAM 7.2 – Jira VPC backlog completed.
-- [Evidence A](screenshots/BAM_7.2a.jpg)
-- [Evidence B](screenshots/BAM_7.2b.jpg)
+- [x] BAM 7.2 - Jira VPC backlog completed.
+  - [Evidence A](screenshots/BAM_7.2a.jpg)
+  - [Evidence B](screenshots/BAM_7.2b.jpg)
+- [ ] BAM 7.3 - Change request peer review pending.
+- [x] BAM 7.4 - VPC deployment and rollback completed.
+  - [Evidence](screenshots/BAM_7.4.jpg)
+- [x] BAM 7.5 - AWS resource teardown completed.
+  - [Evidence](screenshots/BAM_7.5.jpg)
+  - [Jira NET-20](https://cariocacloud.atlassian.net/browse/NET-20)
 - [x] BAM 7.6 - VPC to Jira automation completed.
-- [Evidence](screenshots/BAM_7.6.jpg)
-- [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
+  - [Evidence](screenshots/BAM_7.6.jpg)
+  - [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
 - [x] BAM 7.7 - AWS CloudShell preflight validation completed.
-- [Evidence](screenshots/BAM_7.7.jpg)
+  - [Evidence](screenshots/BAM_7.7.jpg)
