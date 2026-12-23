@@ -289,3 +289,21 @@ point estimates when generating Jira tasks.
 - [BAM 7.6 - Jira Automation](screenshots/BAM_7.6.jpg)
 - [Generated Epic SNS-1](https://cariocacloud.atlassian.net/browse/SNS-1)
 
+
+## 15. BAM 7.7 - AWS CloudShell Preflight Validation
+
+- Environment: AWS CloudShell
+- Region: us-east-1
+- AWS CLI: 2.44.4
+- AWS authentication: Successful
+- Bash version: 5.2.15
+- Script download: Successful
+- Syntax validation: SYNTAX OK
+- Problems encountered: None
+
+Completed runbook Steps 0-3 without executing
+the deployment script or creating AWS resources.
+
+### Evidence
+
+- [BAM 7.7 - Preflight Validation](screenshots/BAM_7.7.jpg)
