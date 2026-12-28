@@ -2,7 +2,23 @@
 
 ## What Terraform did
 
-Terraform init initialized my working directory and downloaded the AWS provider. Terraform validate checked my configuration for errors. Terraform plan showed which infrastructure would be created before I deployed it. I used the aws_vpc resource with my personalized CIDR block of 10.169.0.0/16. Terraform apply created the VPC in us-east-1. Terraform recorded the deployed resource in a local state file. I verified the VPC ID, CIDR and tags against the AWS console.
+Terraform init downloaded the AWS provider version
+3.76.1. Terraform validate checked my configuration.
+Terraform plan showed that one VPC would be created.
+
+The resource address aws_vpc.app1 identifies the VPC
+resource type and its Terraform name. Terraform apply
+created the VPC in eu-west-1 with CIDR 10.32.0.0/16.
+
+Terraform stores its local state in terraform.tfstate.
+The state file tracks the resources Terraform manages and must not be deleted or committed to GitHub.
+I resolved the OneDrive provider download timeout by
+setting TF_DATA_DIR to a local directory.
+
+I backed up and reconciled the stale Terraform state
+after verifying the previous VPC no longer existed.
+
+The class VPC remains deployed for Week 9.
 
 ## Mistakes I made
 
